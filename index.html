@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Sign In</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fff;
+        }
+
+        .container {
+            width: 450px;
+            padding: 48px 40px 36px;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+        }
+
+        .top-content {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .top-content img {
+            width: 75px;
+            margin-bottom: 16px;
+        }
+
+        .top-content h2 {
+            font-size: 24px;
+            font-weight: 400;
+            color: #202124;
+            margin-bottom: 8px;
+        }
+
+        .heading {
+            font-size: 16px;
+            color: #202124;
+            margin-bottom: 24px;
+        }
+
+        .inputs {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input:focus {
+            border-color: #1a73e8;
+            border-width: 2px;
+            padding: 12px 14px;
+        }
+
+        .input:focus + .input-label,
+        .input:not(:placeholder-shown) + .input-label {
+            top: -8px;
+            font-size: 12px;
+            color: #1a73e8;
+            background-color: white;
+            padding: 0 4px;
+        }
+
+        .input-label {
+            position: absolute;
+            left: 15px;
+            top: 14px;
+            color: #5f6368;
+            font-size: 16px;
+            pointer-events: none;
+            transition: all 0.2s;
+        }
+
+        .link-btn {
+            color: #1a73e8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .link-btn:hover {
+            text-decoration: underline;
+        }
+
+        .color {
+            font-size: 14px;
+            color: #5f6368;
+            margin: 16px 0 8px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 32px;
+        }
+
+        .create-btn {
+            background: transparent;
+            color: #1a73e8;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .create-btn:hover {
+            background-color: #f8f9fa;
+        }
+
+        .next-btn {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 10px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .next-btn:hover {
+            background-color: #1765cc;
+            box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+        }
+
+        .next-btn:disabled {
+            background-color: #dadce0;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-content">
+          <img src="https://i.postimg.cc/CL7CmGSx/google-logo-png-29530.png" alt="Google Logo">
+          <h2>Sign in</h2>
+          <p class="heading">Use sua conta do Google</p>
+        </div>
+        <div class="inputs">
+          <input type="email" name="" id="email" class="input" placeholder=" ">
+          <label for="email" class="input-label">Email ou Telefone</label>
+        </div>
+        <a href="#" class="link-btn">Esqueceu Email?</a>
+        <p class="color">Não é o seu computador? Use o modo de visitante.</p>
+        <a href="#" class="link-btn">Veja mais</a>
+        <div class="btn-group">
+          <button class="create-btn">Crie a sua conta</button>
+          <button class="next-btn" id="nextBtn">Próximo</button>
+        </div>
+    </div>
+
+    <script>
+        // Get the next button and email input
+        const nextBtn = document.getElementById('nextBtn');
+        const emailInput = document.getElementById('email');
+
+        // Add click event to the next button
+        nextBtn.addEventListener('click', function() {
+            const email = emailInput.value.trim();
+            
+            // Basic validation
+            if (email === '') {
+                alert('Por favor, insira seu email ou telefone');
+                return;
+            }
+            
+          
+            window.location.href = 'password-page.html';
+        });
+
+        // Optional: Allow Enter key to submit
+        emailInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                nextBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
